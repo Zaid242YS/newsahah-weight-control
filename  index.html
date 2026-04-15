@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMPA Halal Weight Loss Academy</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #173404; --green-800: #27500A; --green-700: #3B6D11;
+    --green-600: #639922; --green-400: #7ab82a; --green-200: #C0DD97; --green-50: #EAF3DE;
+    --teal-800: #085041; --teal-600: #0F6E56; --teal-400: #1D9E75;
+    --teal-200: #5DCAA5; --teal-100: #9FE1CB; --teal-50: #E1F5EE;
+    --amber-800: #633806; --amber-600: #854F0B; --amber-400: #BA7517;
+    --amber-200: #EF9F27; --amber-100: #FAC775; --amber-50: #FAEEDA;
+    --gray-800: #444441; --gray-600: #5F5E5A; --gray-400: #888780;
+    --gray-200: #B4B2A9; --gray-100: #D3D1C7; --gray-50: #F1EFE8;
+    --coral-800: #712B13; --coral-600: #993C1D; --coral-400: #D85A30;
+    --coral-100: #F5C4B3; --coral-50: #FAECE7;
+    --bg: #f4f7f0;
+    --card: #ffffff;
+    --text: #2C2C2A;
+    --muted: #5F5E5A;
+    --border: rgba(39,80,10,0.10);
+    --shadow: 0 2px 16px rgba(39,80,10,0.08);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --font-arabic: 'Amiri', serif;
+    --font-main: 'Nunito', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: linear-gradient(135deg, var(--green-800) 0%, var(--teal-600) 55%, var(--green-700) 100%);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px 10px;
+  }
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 46px; height: 46px; background: rgba(255,255,255,0.15);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; border: 2px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
+  }
+  .brand-text { color: white; }
+  .brand-text h1 { font-size: 16px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.2; }
+  .brand-text p { font-size: 10px; opacity: 0.75; font-weight: 400; margin-top: 2px; }
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .arabic-tagline { font-family: var(--font-arabic); color: rgba(255,255,255,0.9); font-size: 15px; }
+  .header-btns { display: flex; gap: 8px; }
+  .btn-icon {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28);
+    color: white; border-radius: 8px; padding: 7px 13px; font-size: 12px;
+    font-family: var(--font-main); cursor: pointer; font-weight: 700;
+    transition: background 0.18s; display: flex; align-items: center; gap: 5px;
+  }
+  .btn-icon:hover { background: rgba(255,255,255,0.28); }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex; overflow-x: auto; scrollbar-width: none;
+    padding: 0 14px 10px; gap: 5px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0; padding: 7px 16px; border-radius: 20px; border: none;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.72);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.18s; font-family: var(--font-main);
+  }
+  .nav-tab.active { background: white; color: var(--green-800); }
+  .nav-tab:hover:not(.active) { background: rgba(255,255,255,0.22); color: white; }
+
+  /* ── LAYOUT ── */
+  .main { padding: 18px 16px; max-width: 780px; margin: 0 auto; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .sec-header { font-size: 20px; font-weight: 900; color: var(--green-800); margin-bottom: 16px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 18px;
+    box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 800; color: var(--green-800);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .ico { font-size: 17px; }
+
+  /* ── STATS GRID ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 14px; }
+  .stat-card {
+    background: var(--card); border-radius: var(--radius-sm);
+    border: 1px solid var(--border); padding: 16px 12px; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 26px; font-weight: 900; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+  .c-green .stat-num { color: var(--green-700); }
+  .c-teal .stat-num  { color: var(--teal-400); }
+  .c-amber .stat-num { color: var(--amber-400); }
+  .c-coral .stat-num { color: var(--coral-400); }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { margin-bottom: 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+  .progress-bar { height: 10px; background: var(--gray-100); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 10px; transition: width 0.7s ease; }
+  .fill-green { background: linear-gradient(90deg, var(--green-700), var(--teal-400)); }
+  .fill-teal  { background: linear-gradient(90deg, var(--teal-400), var(--teal-200)); }
+  .fill-amber { background: linear-gradient(90deg, var(--amber-400), var(--amber-200)); }
+
+  /* ── BISMILLAH ── */
+  .bismillah-banner {
+    background: linear-gradient(135deg, var(--green-50), var(--teal-50));
+    border: 1px solid var(--green-200); border-radius: var(--radius-sm);
+    padding: 14px 18px; margin-bottom: 16px; text-align: center;
+  }
+  .bismillah-arabic { font-family: var(--font-arabic); font-size: 22px; color: var(--green-800); }
+  .bismillah-trans { font-size: 11px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+  /* ── WEEK CALENDAR ── */
+  .week-row { display: flex; gap: 6px; margin-bottom: 16px; }
+  .day-cell {
+    flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px;
+    border: 1px solid var(--border); cursor: pointer; background: var(--card);
+    transition: all 0.15s;
+  }
+  .day-cell.today { background: var(--green-700); border-color: var(--green-700); }
+  .day-cell.today .day-name,
+  .day-cell.today .day-num { color: white !important; }
+  .day-cell.logged { background: var(--green-50); border-color: var(--green-200); }
+  .day-name { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .day-num  { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 2px; }
+  .day-dot  { width: 5px; height: 5px; border-radius: 50%; background: var(--green-400); margin: 3px auto 0; }
+
+  /* ── FASTING CARD ── */
+  .fasting-card {
+    background: linear-gradient(135deg, var(--amber-50), #fff8ee);
+    border: 1px solid var(--amber-100); border-radius: var(--radius-sm);
+    padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .fasting-icon { font-size: 28px; flex-shrink: 0; }
+  .fasting-title { font-size: 13px; font-weight: 800; color: var(--amber-800); }
+  .fasting-sub   { font-size: 11px; color: var(--amber-600); margin-top: 3px; line-height: 1.4; }
+  .fasting-toggle {
+    margin-left: auto; background: var(--amber-400); color: white; flex-shrink: 0;
+    border: none; border-radius: 8px; padding: 7px 14px; font-size: 11px;
+    font-weight: 800; cursor: pointer; font-family: var(--font-main); transition: background 0.15s;
+  }
+  .fasting-toggle:hover { background: var(--amber-600); }
+
+  /* ── WATER ── */
+  .water-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 7px; }
+  .water-glass { font-size: 24px; cursor: pointer; opacity: 0.25; transition: opacity 0.15s; user-select: none; }
+  .water-glass.filled { opacity: 1; }
+
+  /* ── MACRO RING ── */
+  .macro-ring { display: flex; justify-content: space-around; padding: 6px 0; }
+  .macro-item { text-align: center; }
+  .macro-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; margin: 0 auto 6px;
+  }
+  .macro-lbl { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── SUNNAH TIP ── */
+  .sunnah-tip { font-size: 13px; color: var(--text); line-height: 1.65; font-style: italic; transition: opacity 0.4s; }
+
+  /* ── AI CHAT ── */
+  .chat-wrap { display: flex; flex-direction: column; }
+  .chat-msgs {
+    height: 360px; overflow-y: auto; padding: 10px; background: var(--bg);
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+    margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth;
+  }
+  .msg { max-width: 86%; }
+  .msg-ai {
+    align-self: flex-start; background: white;
+    border: 1px solid var(--green-200); border-radius: 4px 16px 16px 16px;
+    padding: 11px 14px;
+  }
+  .msg-user {
+    align-self: flex-end; background: var(--green-700); color: white;
+    border-radius: 16px 4px 16px 16px; padding: 11px 14px;
+  }
+  .msg-text  { font-size: 13px; line-height: 1.55; }
+  .msg-label { font-size: 10px; font-weight: 800; margin-bottom: 4px; }
+  .msg-ai   .msg-label { color: var(--green-700); }
+  .msg-user .msg-label { color: rgba(255,255,255,0.65); }
+  .chat-input-row { display: flex; gap: 8px; }
+  .chat-input {
+    flex: 1; border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; font-size: 13px; font-family: var(--font-main);
+    outline: none; color: var(--text); background: white;
+    transition: border-color 0.15s;
+  }
+  .chat-input:focus { border-color: var(--green-600); }
+  .btn-send {
+    background: var(--green-700); color: white; border: none;
+    border-radius: 10px; padding: 11px 18px; font-weight: 800;
+    font-size: 13px; cursor: pointer; font-family: var(--font-main);
+    transition: background 0.18s; white-space: nowrap;
+  }
+  .btn-send:hover { background: var(--green-800); }
+  .btn-send:disabled { background: var(--gray-400); cursor: not-allowed; }
+  .typing-dot { display: inline-block; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:0.2}50%{opacity:1} }
+  .spinner {
+    width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block; vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    background: var(--green-50); border: 1px solid var(--green-200);
+    color: var(--green-800); border-radius: 20px; padding: 6px 14px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    font-family: var(--font-main);
+  }
+  .chip:hover { background: var(--green-200); }
+
+  /* ── MEALS ── */
+  .meal-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+  }
+  .meal-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .meal-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .meal-info { flex: 1; }
+  .meal-name   { font-size: 13px; font-weight: 800; color: var(--text); }
+  .meal-detail { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .meal-cal    { font-size: 14px; font-weight: 900; color: var(--green-700); flex-shrink: 0; }
+
+  /* ── TRACKER ── */
+  .tracker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tracker-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .tracker-input {
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px;
+    font-size: 14px; font-weight: 700; font-family: var(--font-main);
+    color: var(--text); outline: none; width: 100%; background: white;
+    transition: border-color 0.15s;
+  }
+  .tracker-input:focus { border-color: var(--green-600); }
+  .btn-log {
+    width: 100%; background: var(--green-700); color: white; border: none;
+    border-radius: 10px; padding: 13px; font-weight: 800; font-size: 14px;
+    cursor: pointer; font-family: var(--font-main); margin-top: 10px;
+    transition: background 0.18s;
+  }
+  .btn-log:hover { background: var(--green-800); }
+
+  /* ── LOG ── */
+  .log-entry {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .log-entry:last-child { border-bottom: none; }
+  .log-name { font-weight: 800; color: var(--text); }
+  .log-meta  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .log-cal   { font-weight: 900; color: var(--green-700); font-size: 14px; }
+
+  /* ── PLAN CARDS ── */
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .plan-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px; cursor: pointer;
+    transition: all 0.2s; text-align: center;
+  }
+  .plan-card:hover { border-color: var(--green-600); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(39,80,10,0.12); }
+  .plan-card.selected { border-color: var(--green-700); background: var(--green-50); box-shadow: 0 0 0 2px var(--green-200); }
+  .plan-emoji { font-size: 30px; margin-bottom: 8px; }
+  .plan-name  { font-size: 13px; font-weight: 900; color: var(--green-800); }
+  .plan-desc  { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  /* ── RECIPES ── */
+  .recipe-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px; margin-bottom: 11px;
+    box-shadow: var(--shadow);
+  }
+  .recipe-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .recipe-thumb  {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+  }
+  .recipe-title { font-size: 14px; font-weight: 800; color: var(--text); }
+  .recipe-sub   { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .recipe-tags  { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { padding: 3px 9px; border-radius: 10px; font-size: 10px; font-weight: 800; }
+  .tag-green { background: var(--green-50);  color: var(--green-800); }
+  .tag-amber { background: var(--amber-50);  color: var(--amber-800); }
+  .tag-teal  { background: var(--teal-50);   color: var(--teal-800);  }
+  .tag-coral { background: var(--coral-50);  color: var(--coral-800); }
+
+  /* ── PROFILE ── */
+  .profile-avatar {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--green-700);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: white; margin: 0 auto 14px;
+    border: 4px solid var(--green-200);
+  }
+  .profile-name { text-align: center; font-size: 19px; font-weight: 900; color: var(--green-800); }
+  .profile-sub  { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .profile-row  {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .profile-row:last-child { border-bottom: none; }
+  .profile-key { font-weight: 800; color: var(--text); }
+  .profile-val { color: var(--muted); font-weight: 600; }
+  .badge-halal {
+    display: inline-block; background: var(--green-700); color: white;
+    padding: 3px 12px; border-radius: 20px; font-size: 10px; font-weight: 800;
+    margin-top: 8px;
+  }
+
+  /* ── TDEE RESULT ── */
+  .tdee-box {
+    margin-top: 12px; padding: 14px; background: var(--green-50);
+    border-radius: var(--radius-sm); border: 1px solid var(--green-200);
+    font-size: 13px; font-weight: 700; color: var(--green-800); line-height: 1.6;
+  }
+
+  /* ── API KEY NOTICE ── */
+  .api-notice {
+    background: var(--amber-50); border: 1px solid var(--amber-100);
+    border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 12px;
+    font-size: 12px; color: var(--amber-800); line-height: 1.5;
+  }
+  .api-notice strong { font-weight: 800; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--green-800); color: white; padding: 11px 22px;
+    border-radius: 22px; font-size: 13px; font-weight: 700;
+    opacity: 0; transition: opacity 0.3s; z-index: 9999;
+    pointer-events: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  #toast.show { opacity: 1; }
+
+  /* ── TOTAL BAR ── */
+  .total-bar {
+    background: var(--green-50); border: 1px solid var(--green-200);
+    border-radius: var(--radius-sm); padding: 13px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .total-bar-left  { font-size: 14px; font-weight: 800; color: var(--green-800); }
+  .total-bar-right { font-size: 12px; color: var(--green-700); font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .header-top { padding: 11px 14px 8px; }
+    .brand-text h1 { font-size: 14px; }
+    .arabic-tagline { font-size: 13px; }
+    .main { padding: 14px 12px; }
+    .stats-grid { gap: 8px; }
+    .plan-grid { gap: 8px; }
+    .tracker-grid { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand-block">
+      <div class="brand-logo">🌿</div>
+      <div class="brand-text">
+        <h1>Halal Weight Loss Academy</h1>
+        <p>Powered by BMPA &middot; Creed-to-Commerce</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="arabic-tagline">البركة في الصحة</div>
+      <div class="header-btns">
+        <button class="btn-icon" onclick="refreshApp()">&#8635; Refresh</button>
+        <button class="btn-icon" onclick="exportPDF()">&#8659; PDF</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" onclick="showScreen('dashboard',this)">Dashboard</button>
+    <button class="nav-tab" onclick="showScreen('coach',this)">AI Coach</button>
+    <button class="nav-tab" onclick="showScreen('meals',this)">Meal Plan</button>
+    <button class="nav-tab" onclick="showScreen('tracker',this)">Tracker</button>
+    <button class="nav-tab" onclick="showScreen('recipes',this)">Recipes</button>
+    <button class="nav-tab" onclick="showScreen('plan',this)">My Plan</button>
+    <button class="nav-tab" onclick="showScreen('profile',this)">Profile</button>
+    <button class="nav-tab" onclick="showScreen('setup',this)">⚙️ Setup</button>
+  </nav>
+</header>
+
+<!-- ══════════════════════════ MAIN ══════════════════════════ -->
+<main class="main" id="mainContent">
+
+  <!-- ─── DASHBOARD ─── -->
+  <div class="screen active" id="screen-dashboard">
+
+    <div class="bismillah-banner">
+      <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <div class="bismillah-trans">In the name of Allah, the Most Gracious, the Most Merciful</div>
+    </div>
+
+    <div class="week-row" id="weekCalendar"></div>
+
+    <div class="stats-grid">
+      <div class="stat-card c-green">
+        <div class="stat-num" id="calToday">1,240</div>
+        <div class="stat-label">Calories Today</div>
+      </div>
+      <div class="stat-card c-teal">
+        <div class="stat-num" id="calGoal">1,800</div>
+        <div class="stat-label">Daily Goal</div>
+      </div>
+      <div class="stat-card c-amber">
+        <div class="stat-num" id="weightStat">82.5 kg</div>
+        <div class="stat-label">Current Weight</div>
+      </div>
+      <div class="stat-card c-coral">
+        <div class="stat-num" id="lostStat">3.5 kg</div>
+        <div class="stat-label">Total Lost</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🎯</span> Progress to Goal</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Weight Loss Journey</span><span>3.5 / 10 kg</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:35%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Calories Today</span><span id="calPct">69%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-teal" id="calBar" style="width:69%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Protein Goal</span><span>95 / 130 g</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-amber" style="width:73%"></div></div>
+      </div>
+    </div>
+
+    <div class="fasting-card" id="fastingCard">
+      <div class="fasting-icon">🌙</div>
+      <div style="flex:1">
+        <div class="fasting-title">Intermittent Fasting &mdash; 16:8</div>
+        <div class="fasting-sub" id="fastingStatus">Eating window: 12 pm &ndash; 8 pm &middot; Loading&hellip;</div>
+      </div>
+      <button class="fasting-toggle" id="fastToggleBtn" onclick="toggleFast()">ON</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">💧</span> Water Intake</div>
+      <div class="water-row" id="waterGlasses"></div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;" id="waterLabel">4 / 8 glasses (1,000 ml)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">📊</span> Macro Balance</div>
+      <div class="macro-ring">
+        <div class="macro-item">
+          <div class="macro-circle" style="background:var(--green-50);color:var(--green-800);">155g</div>
+          <div class="macro-lbl">Carbs</div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-circle" style="background:var(--teal-50);color:var(--teal-800);">95g</div>
+          <div class="macro-lbl">Protein</div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-circle" style="background:var(--amber-50);color:var(--amber-800);">42g</div>
+          <div class="macro-lbl">Fat</div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-circle" style="background:var(--coral-50);color:var(--coral-800);">28g</div>
+          <div class="macro-lbl">Fiber</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🕌</span> Today's Sunnah Tip</div>
+      <div class="sunnah-tip" id="sunnahTip">
+        The Prophet &#65279;&#65279;&#65279;&#65279;ﷺ said: &ldquo;A human being fills no worse vessel than his stomach. It is sufficient for a human being to eat a few mouthfuls to keep his spine straight. But if he must, then a third for his food, a third for his drink, and a third for his air.&rdquo; &mdash; Ibn Majah
+      </div>
+    </div>
+
+  </div><!-- /dashboard -->
+
+
+  <!-- ─── AI COACH ─── -->
+  <div class="screen" id="screen-coach">
+    <div class="sec-header">🤖 AI Halal Wellness Coach</div>
+
+    <div id="apiKeySetup" class="card" style="background:linear-gradient(135deg,var(--green-50),var(--teal-50));border:2px solid var(--green-200);">
+      <div class="card-title"><span class="ico">🔑</span> Enter Your API Key — One Time Only</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.6;">
+        Paste your Anthropic API key below and tap <strong>Activate</strong>. Your key is saved privately in this browser and never shared. You only need to do this once.
+      </p>
+      <p style="font-size:12px;color:var(--green-700);margin-bottom:12px;line-height:1.6;">
+        🆓 Don't have a key yet? <a href="https://console.anthropic.com" target="_blank" style="color:var(--green-700);font-weight:800;text-decoration:underline;">Visit console.anthropic.com</a> to create one free. See the <strong>⚙️ Setup tab</strong> in the navigation above for full step-by-step instructions.
+      </p>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input
+          type="password"
+          id="apiKeyInput"
+          placeholder="Paste your API key here (sk-ant-...)"
+          style="flex:1;border:1px solid var(--green-200);border-radius:10px;padding:11px 14px;font-size:13px;font-family:var(--font-main);outline:none;color:var(--text);background:white;"
+          onkeydown="if(event.key==='Enter')saveApiKey()"
+        />
+        <button onclick="saveApiKey()" style="background:var(--green-700);color:white;border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:13px;cursor:pointer;font-family:var(--font-main);white-space:nowrap;">
+          ✅ Activate
+        </button>
+      </div>
+      <div id="apiKeyStatus" style="font-size:12px;color:var(--green-700);font-weight:700;margin-top:8px;min-height:18px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">⚡</span> Quick Questions</div>
+      <div class="chips">
+        <div class="chip" onclick="askChip('What halal foods are best for weight loss?')">Halal fat-burning foods</div>
+        <div class="chip" onclick="askChip('Create a 7-day halal meal plan for me')">7-day meal plan</div>
+        <div class="chip" onclick="askChip('What does Islam say about healthy eating?')">Islamic nutrition</div>
+        <div class="chip" onclick="askChip('How many calories should I eat to lose weight?')">Calorie calculator</div>
+        <div class="chip" onclick="askChip('Best halal protein sources for muscle retention')">Halal proteins</div>
+        <div class="chip" onclick="askChip('Explain intermittent fasting from an Islamic perspective')">Islamic fasting</div>
+        <div class="chip" onclick="askChip('What are Sunnah superfoods I should eat regularly?')">Sunnah superfoods</div>
+        <div class="chip" onclick="askChip('Give me a halal meal plan for Kuala Lumpur')">KL meal plan</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg msg-ai">
+            <div class="msg-label">BMPA AI Coach</div>
+            <div class="msg-text">
+              As-salamu alaykum wa rahmatullahi wa barakatuh, Professor Ansari! 🌿<br><br>
+              I am your Halal Wellness Coach &mdash; blending the wisdom of the Sunnah with evidence-based nutrition science. Ask me anything about halal weight loss, meal planning, intermittent fasting, or Islamic dietary principles.<br><br>
+              How can I help you today?
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ask your halal wellness question…" onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="btn-send" id="sendBtn" onclick="sendChat()">Send &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /coach -->
+
+
+  <!-- ─── MEAL PLAN ─── -->
+  <div class="screen" id="screen-meals">
+    <div class="sec-header">🍽️ Today's Halal Meal Plan</div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🌅</span> Suhoor / Breakfast</div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--amber-50);">🥚</div>
+        <div class="meal-info">
+          <div class="meal-name">Egg &amp; Spinach Omelette</div>
+          <div class="meal-detail">3 eggs &middot; 1 cup spinach &middot; 1 tsp olive oil &middot; <strong>Halal ✓</strong></div>
+        </div>
+        <div class="meal-cal">285 cal</div>
+      </div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--green-50);">🥑</div>
+        <div class="meal-info">
+          <div class="meal-name">Avocado on Whole Grain Toast</div>
+          <div class="meal-detail">&frac12; avocado &middot; 1 slice &middot; Lemon squeeze &middot; Black pepper</div>
+        </div>
+        <div class="meal-cal">195 cal</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">☀️</span> Lunch</div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--teal-50);">🍗</div>
+        <div class="meal-info">
+          <div class="meal-name">Grilled Halal Chicken Salad</div>
+          <div class="meal-detail">150g chicken &middot; Mixed greens &middot; Olive oil dressing &middot; <strong>Halal ✓</strong></div>
+        </div>
+        <div class="meal-cal">340 cal</div>
+      </div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--green-50);">🫘</div>
+        <div class="meal-info">
+          <div class="meal-name">Lentil Soup (Shorbat Adas)</div>
+          <div class="meal-detail">1 cup red lentils &middot; Cumin &middot; Turmeric &middot; Lemon</div>
+        </div>
+        <div class="meal-cal">220 cal</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🌙</span> Iftar / Dinner</div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--amber-50);">🌾</div>
+        <div class="meal-info">
+          <div class="meal-name">Lamb &amp; Vegetable Tagine</div>
+          <div class="meal-detail">120g halal lamb &middot; Zucchini &middot; Tomato &middot; Couscous &middot; <strong>Halal ✓</strong></div>
+        </div>
+        <div class="meal-cal">420 cal</div>
+      </div>
+      <div class="meal-item">
+        <div class="meal-icon" style="background:var(--teal-50);">🫐</div>
+        <div class="meal-info">
+          <div class="meal-name">Greek Yogurt with Berries &amp; Honey</div>
+          <div class="meal-detail">200g plain yogurt &middot; Mixed berries &middot; 1 tsp raw honey</div>
+        </div>
+        <div class="meal-cal">145 cal</div>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <div class="total-bar-left">Daily Total: 1,605 cal</div>
+      <div class="total-bar-right">195 cal under goal ✓</div>
+    </div>
+  </div><!-- /meals -->
+
+
+  <!-- ─── TRACKER ─── -->
+  <div class="screen" id="screen-tracker">
+    <div class="sec-header">📝 Food &amp; Weight Tracker</div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">⚖️</span> Log Weight</div>
+      <div class="tracker-grid">
+        <div>
+          <div class="tracker-label">Weight (kg)</div>
+          <input class="tracker-input" id="weightInput" type="number" placeholder="82.5" step="0.1" />
+        </div>
+        <div>
+          <div class="tracker-label">Date</div>
+          <input class="tracker-input" id="dateInput" type="date" />
+        </div>
+      </div>
+      <button class="btn-log" onclick="logWeight()">📌 Log Weight</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🍴</span> Log Food</div>
+      <div style="margin-bottom:10px;">
+        <div class="tracker-label">Food Name</div>
+        <input class="tracker-input" id="foodName" type="text" placeholder="e.g. Halal grilled chicken breast" />
+      </div>
+      <div class="tracker-grid">
+        <div>
+          <div class="tracker-label">Calories</div>
+          <input class="tracker-input" id="foodCal" type="number" placeholder="350" />
+        </div>
+        <div>
+          <div class="tracker-label">Protein (g)</div>
+          <input class="tracker-input" id="foodProtein" type="number" placeholder="30" />
+        </div>
+      </div>
+      <button class="btn-log" onclick="logFood()">➕ Log Food</button>
+    </div>
+
+    <div class="card" id="logCard">
+      <div class="card-title"><span class="ico">📋</span> Today's Log</div>
+      <div id="foodLog">
+        <div class="log-entry">
+          <div><div class="log-name">Egg Omelette</div><div class="log-meta">Breakfast &middot; 25g protein</div></div>
+          <div class="log-cal">285 cal</div>
+        </div>
+        <div class="log-entry">
+          <div><div class="log-name">Grilled Chicken Salad</div><div class="log-meta">Lunch &middot; 38g protein</div></div>
+          <div class="log-cal">340 cal</div>
+        </div>
+        <div class="log-entry">
+          <div><div class="log-name">Lentil Soup</div><div class="log-meta">Lunch &middot; 18g protein</div></div>
+          <div class="log-cal">220 cal</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tracker -->
+
+
+  <!-- ─── RECIPES ─── -->
+  <div class="screen" id="screen-recipes">
+    <div class="sec-header">👨‍🍳 Halal Weight Loss Recipes</div>
+    <div class="chips" style="margin-bottom:16px;">
+      <div class="chip">All</div>
+      <div class="chip">High Protein</div>
+      <div class="chip">Low Carb</div>
+      <div class="chip">Sunnah Foods</div>
+      <div class="chip">Under 30 min</div>
+      <div class="chip">Malaysian</div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--amber-50);">🍗</div>
+        <div>
+          <div class="recipe-title">Za'atar Grilled Chicken Thighs</div>
+          <div class="recipe-sub">320 cal &middot; 38g protein &middot; 25 min &middot; Serves 2</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-teal">High Protein</span>
+        <span class="tag tag-amber">Sunnah Spices</span>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--teal-50);">🐟</div>
+        <div>
+          <div class="recipe-title">Turmeric Baked Salmon</div>
+          <div class="recipe-sub">290 cal &middot; 35g protein &middot; 20 min &middot; Serves 1</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-teal">Omega-3</span>
+        <span class="tag tag-amber">Anti-inflammatory</span>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--green-50);">🫘</div>
+        <div>
+          <div class="recipe-title">Red Lentil Shorbat (Soup)</div>
+          <div class="recipe-sub">220 cal &middot; 18g protein &middot; 30 min &middot; Serves 4</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-teal">High Fiber</span>
+        <span class="tag tag-amber">Plant-Based</span>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--amber-50);">🥗</div>
+        <div>
+          <div class="recipe-title">Malaysian Ulam Salad Bowl</div>
+          <div class="recipe-sub">180 cal &middot; 12g protein &middot; 10 min &middot; Serves 2</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-teal">Low Carb</span>
+        <span class="tag tag-coral">Malaysian</span>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--coral-50);">🌾</div>
+        <div>
+          <div class="recipe-title">Black Seed Overnight Oats</div>
+          <div class="recipe-sub">310 cal &middot; 14g protein &middot; 5 min prep &middot; Serves 1</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-amber">Sunnah Foods</span>
+        <span class="tag tag-teal">Gut Health</span>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header">
+        <div class="recipe-thumb" style="background:var(--green-50);">🥩</div>
+        <div>
+          <div class="recipe-title">Spiced Lamb Kofta (Baked)</div>
+          <div class="recipe-sub">360 cal &middot; 40g protein &middot; 35 min &middot; Serves 3</div>
+        </div>
+      </div>
+      <div class="recipe-tags">
+        <span class="tag tag-green">Halal ✓</span>
+        <span class="tag tag-teal">High Protein</span>
+        <span class="tag tag-amber">Sunnah Meat</span>
+      </div>
+    </div>
+  </div><!-- /recipes -->
+
+
+  <!-- ─── MY PLAN ─── -->
+  <div class="screen" id="screen-plan">
+    <div class="sec-header">📅 My Wellness Plan</div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🎯</span> Choose Your Goal</div>
+      <div class="plan-grid">
+        <div class="plan-card selected" onclick="selectPlan(this)">
+          <div class="plan-emoji">🔥</div>
+          <div class="plan-name">Fat Loss</div>
+          <div class="plan-desc">Calorie deficit &middot; Preserve muscle &middot; 0.5&ndash;1 kg/week</div>
+        </div>
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-emoji">💪</div>
+          <div class="plan-name">Lean Muscle</div>
+          <div class="plan-desc">High protein &middot; Moderate deficit &middot; Body recomposition</div>
+        </div>
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-emoji">⚖️</div>
+          <div class="plan-name">Maintenance</div>
+          <div class="plan-desc">Sustain weight &middot; Optimise health &middot; Sunnah lifestyle</div>
+        </div>
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-emoji">🌙</div>
+          <div class="plan-name">IF Fasting</div>
+          <div class="plan-desc">16:8 protocol &middot; Inspired by Sunnah fasting wisdom</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">⚙️</span> Personal Settings</div>
+      <div class="tracker-grid">
+        <div>
+          <div class="tracker-label">Age</div>
+          <input class="tracker-input" type="number" value="52" id="pAge" onchange="calcTDEE()" />
+        </div>
+        <div>
+          <div class="tracker-label">Height (cm)</div>
+          <input class="tracker-input" type="number" value="175" id="pHeight" onchange="calcTDEE()" />
+        </div>
+        <div>
+          <div class="tracker-label">Weight (kg)</div>
+          <input class="tracker-input" type="number" value="82.5" id="pWeight" onchange="calcTDEE()" />
+        </div>
+        <div>
+          <div class="tracker-label">Goal Weight (kg)</div>
+          <input class="tracker-input" type="number" value="73" id="pGoal" onchange="calcTDEE()" />
+        </div>
+      </div>
+      <div class="tdee-box" id="tdeeResult">
+        Calculating your personalised plan&hellip;
+      </div>
+      <button class="btn-log" onclick="calcTDEE(); showToast('Plan saved — Alhamdulillah! 🌿')">💾 Save My Plan</button>
+    </div>
+  </div><!-- /plan -->
+
+
+  <!-- ─── PROFILE ─── -->
+  <div class="screen" id="screen-profile">
+
+    <div class="card" style="text-align:center;">
+      <div class="profile-avatar">🌿</div>
+      <div class="profile-name">Prof. Zaid Ansari</div>
+      <div class="profile-sub">Founder, BMPA &middot; Creed-to-Commerce Entrepreneur &middot; KL, Malaysia</div>
+      <div><span class="badge-halal">Halal Verified Member</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">📊</span> My Stats</div>
+      <div class="profile-row"><span class="profile-key">Starting Weight</span><span class="profile-val">86.0 kg</span></div>
+      <div class="profile-row"><span class="profile-key">Current Weight</span><span class="profile-val">82.5 kg</span></div>
+      <div class="profile-row"><span class="profile-key">Goal Weight</span><span class="profile-val">73.0 kg</span></div>
+      <div class="profile-row"><span class="profile-key">Total Lost</span><span class="profile-val" style="color:var(--green-700);font-weight:900;">3.5 kg ✓</span></div>
+      <div class="profile-row"><span class="profile-key">BMI</span><span class="profile-val">27.8 (Overweight)</span></div>
+      <div class="profile-row"><span class="profile-key">Daily Calorie Goal</span><span class="profile-val">1,800 cal</span></div>
+      <div class="profile-row"><span class="profile-key">Diet Protocol</span><span class="profile-val">IF 16:8 + Low Carb</span></div>
+      <div class="profile-row"><span class="profile-key">Location</span><span class="profile-val">Kuala Lumpur, MY 🇲🇾</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ico">🌙</span> Islamic Settings</div>
+      <div class="profile-row"><span class="profile-key">Tradition</span><span class="profile-val">Ahlus Sunnah wal Jama'ah</span></div>
+      <div class="profile-row"><span class="profile-key">Halal Standard</span><span class="profile-val">JAKIM (Malaysia)</span></div>
+      <div class="profile-row"><span class="profile-key">Fasting Days</span><span class="profile-val">Mon, Thu + Ramadan</span></div>
+      <div class="profile-row"><span class="profile-key">Prayer Reminders</span><span class="profile-val">Enabled ✓</span></div>
+    </div>
+
+    <button class="btn-log" onclick="exportPDF()">📄 Export Full Health Report (PDF)</button>
+
+  </div><!-- /profile -->
+
+
+  <!-- ─── SETUP ─── -->
+  <div class="screen" id="screen-setup">
+    <div class="sec-header">⚙️ App Setup Guide</div>
+
+    <!-- BISMILLAH -->
+    <div class="bismillah-banner">
+      <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <div class="bismillah-trans">Begin with the name of Allah — your setup will be easy, in sha Allah!</div>
+    </div>
+
+    <!-- WHAT IS AN API KEY -->
+    <div class="card">
+      <div class="card-title"><span class="ico">❓</span> What is an API Key?</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;">
+        Think of an API key as a <strong>personal password</strong> that connects this app to the Claude AI brain (made by Anthropic). Without it, the AI Coach tab cannot give you personalised halal wellness advice.
+      </p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;">
+        <strong>Is it free?</strong> Anthropic gives new accounts free credits to start. After that, usage costs are very small — typically less than $0.01 per conversation.
+      </p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+        <strong>Is it safe?</strong> Yes. Your key is stored only in your own browser. It is never sent to BMPA or anyone else — only to Anthropic's servers to process your questions.
+      </p>
+    </div>
+
+    <!-- STEP BY STEP -->
+    <div class="card">
+      <div class="card-title"><span class="ico">📋</span> Step-by-Step: Get Your API Key</div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--green-700);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--green-800);margin-bottom:4px;">Open the Anthropic Console</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">On your phone or computer, open your browser and go to:<br>
+            <a href="https://console.anthropic.com" target="_blank" style="color:var(--green-700);font-weight:800;font-size:13px;text-decoration:underline;">👉 console.anthropic.com</a></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--green-700);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--green-800);margin-bottom:4px;">Create a free account</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">Click <strong>Sign Up</strong> and register with your email address. Verify your email when Anthropic sends you a confirmation message.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--green-700);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--green-800);margin-bottom:4px;">Go to API Keys</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">Once logged in, look at the <strong>left side menu</strong> and click <strong>API Keys</strong>. You will see a list of your keys (empty at first).</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--green-700);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--green-800);margin-bottom:4px;">Create a new key</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">Click the <strong>+ Create Key</strong> button. Give it a name like <strong>BMPA Halal App</strong>. Then click <strong>Create Key</strong>.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--amber-50);border:1px solid var(--amber-100);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--amber-400);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--amber-800);margin-bottom:4px;">⚠️ Copy it immediately!</div>
+            <div style="font-size:12px;color:var(--amber-700);line-height:1.6;">Your key appears <strong>only once</strong>. It starts with <strong>sk-ant-</strong> and is a long string of letters and numbers. Click the <strong>Copy</strong> button right away — then save it somewhere safe like your Notes app.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;background:var(--teal-50);border:1px solid var(--teal-200);border-radius:var(--radius-sm);padding:14px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--teal-400);color:white;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--teal-800);margin-bottom:4px;">Paste it into this app</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">Come back to this app, tap the <strong>AI Coach</strong> tab, paste your key into the green box, and tap <strong>✅ Activate</strong>. That is it — done forever!</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COST INFO -->
+    <div class="card">
+      <div class="card-title"><span class="ico">💰</span> How Much Does It Cost?</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:var(--green-700);">Free</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;">To start</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4;">Anthropic gives new accounts free credits</div>
+        </div>
+        <div style="background:var(--teal-50);border:1px solid var(--teal-200);border-radius:var(--radius-sm);padding:14px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:var(--teal-400);">~$0.01</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;">Per conversation</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4;">Very low cost after free credits</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;">
+        You only pay for what you use. A full month of daily questions typically costs less than <strong>$1–2 USD</strong>. You can set a spending limit in your Anthropic console to stay in control.
+      </p>
+    </div>
+
+    <!-- TROUBLESHOOTING -->
+    <div class="card">
+      <div class="card-title"><span class="ico">🔧</span> Troubleshooting</div>
+
+      <div style="margin-bottom:12px;padding:12px;background:var(--gray-50);border-radius:var(--radius-sm);border:1px solid var(--gray-100);">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;">"That does not look like a valid key"</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Your key must start with <strong>sk-ant-</strong>. Make sure you copied the full key with no extra spaces at the beginning or end.</div>
+      </div>
+
+      <div style="margin-bottom:12px;padding:12px;background:var(--gray-50);border-radius:var(--radius-sm);border:1px solid var(--gray-100);">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;">"Connection issue" error</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Check your internet connection. If you are on WiFi, try refreshing the page and asking again.</div>
+      </div>
+
+      <div style="margin-bottom:12px;padding:12px;background:var(--gray-50);border-radius:var(--radius-sm);border:1px solid var(--gray-100);">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;">Key box keeps reappearing</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">Your browser may have private/incognito mode on, which blocks saving. Switch to regular browsing mode and enter your key again.</div>
+      </div>
+
+      <div style="padding:12px;background:var(--gray-50);border-radius:var(--radius-sm);border:1px solid var(--gray-100);">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;">I lost my API key</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">No problem — go to <a href="https://console.anthropic.com" target="_blank" style="color:var(--green-700);font-weight:800;">console.anthropic.com</a>, sign in, click <strong>API Keys</strong>, and create a new one. The old key can be deleted for security.</div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIVATE -->
+    <div class="card" style="background:linear-gradient(135deg,var(--green-50),var(--teal-50));border:2px solid var(--green-200);">
+      <div class="card-title"><span class="ico">🚀</span> Ready? Activate Your AI Coach Now</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6;">
+        Already have your key? Paste it here and tap Activate — no need to go to the AI Coach tab.
+      </p>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input
+          type="password"
+          id="apiKeyInput2"
+          placeholder="Paste your sk-ant- key here…"
+          style="flex:1;border:1px solid var(--green-200);border-radius:10px;padding:11px 14px;font-size:13px;font-family:var(--font-main);outline:none;color:var(--text);background:white;"
+          onkeydown="if(event.key==='Enter')saveApiKey2()"
+        />
+        <button onclick="saveApiKey2()" style="background:var(--green-700);color:white;border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:13px;cursor:pointer;font-family:var(--font-main);white-space:nowrap;">
+          ✅ Activate
+        </button>
+      </div>
+      <div id="apiKeyStatus2" style="font-size:12px;color:var(--green-700);font-weight:700;margin-top:8px;min-height:18px;"></div>
+    </div>
+
+    <!-- BMPA FOOTER NOTE -->
+    <div style="text-align:center;padding:16px;font-size:12px;color:var(--muted);line-height:1.7;">
+      <strong style="color:var(--green-800);">BMPA Halal Weight Loss Academy</strong><br>
+      Powered by Creed-to-Commerce &middot; Prof. Zaid Ansari<br>
+      <a href="https://thebalancedmiddlepathacademy.com" target="_blank" style="color:var(--green-700);font-weight:700;">thebalancedmiddlepathacademy.com</a><br><br>
+      <em>وَاللَّهُ الْمُسْتَعَان — And Allah is the One whose help is sought.</em>
+    </div>
+
+  </div><!-- /setup -->
+
+</main><!-- /main -->
+
+<div id="toast"></div>
+
+<!-- ══════════════════════════ SCRIPT ══════════════════════════ -->
+<script>
+/* ─────────────────────────────────────────────
+   API KEY — stored in browser localStorage
+   No code editing needed. Enter key in the app.
+   ───────────────────────────────────────────── */
+let API_KEY = localStorage.getItem('bmpa_api_key') || '';
+
+/* ─── API KEY FUNCTIONS ─── */
+function saveApiKey2() {
+  const input = document.getElementById('apiKeyInput2');
+  const key   = input.value.trim();
+  const status = document.getElementById('apiKeyStatus2');
+  if (!key || !key.startsWith('sk-ant-')) {
+    status.textContent = '⚠️ That does not look like a valid key. It should start with sk-ant-';
+    status.style.color = 'var(--coral-600)';
+    return;
+  }
+  localStorage.setItem('bmpa_api_key', key);
+  API_KEY = key;
+  input.value = '';
+  status.textContent = '✅ AI Coach activated — Alhamdulillah! Tap AI Coach tab to begin. 🌿';
+  status.style.color = 'var(--green-700)';
+  /* Also hide the coach screen box if visible */
+  const setup = document.getElementById('apiKeySetup');
+  if (setup) setup.style.display = 'none';
+  showToast('✅ AI Coach activated — BismAllah! 🌿');
+}
+
+function saveApiKey() {
+  const input = document.getElementById('apiKeyInput');
+  const key   = input.value.trim();
+  if (!key || !key.startsWith('sk-ant-')) {
+    document.getElementById('apiKeyStatus').textContent = '⚠️ That does not look like a valid key. It should start with sk-ant-';
+    document.getElementById('apiKeyStatus').style.color = 'var(--coral-600)';
+    return;
+  }
+  localStorage.setItem('bmpa_api_key', key);
+  API_KEY = key;
+  input.value = '';
+  document.getElementById('apiKeyStatus').textContent = '✅ API key saved — Alhamdulillah! The AI Coach is now active. 🌿';
+  document.getElementById('apiKeyStatus').style.color = 'var(--green-700)';
+  setTimeout(() => {
+    document.getElementById('apiKeySetup').style.display = 'none';
+  }, 2000);
+  showToast('✅ AI Coach activated — BismAllah! 🌿');
+}
+
+function checkApiKeyOnLoad() {
+  if (API_KEY && API_KEY.startsWith('sk-ant-')) {
+    const setup = document.getElementById('apiKeySetup');
+    if (setup) setup.style.display = 'none';
+  }
+}
+
+/* ─── STATE ─── */
+let totalCals = 1240;
+let waterCount = 4;
+let fastingOn  = true;
+let tipIdx     = 0;
+
+/* ─── SUNNAH TIPS ─── */
+const SUNNAH_TIPS = [
+  'The Prophet \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645 said: "A human being fills no worse vessel than his stomach. It is sufficient for a human being to eat a few mouthfuls to keep his spine straight." — Ibn Majah',
+  '"Eat together and not separately, for the blessing is associated with the company." — Ibn Majah',
+  'Black seed (Nigella sativa) was described by the Prophet \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645 as a cure for everything except death. — Bukhari',
+  '"No human being has ever filled a container worse than his own stomach." — Tirmidhi',
+  'The Prophet \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645 used to fast on Mondays and Thursdays as an act of worship. — Tirmidhi',
+  'Honey is mentioned in the Quran as a healing for mankind (Surah An-Nahl 16:69). Consider adding raw honey to your diet in moderation.',
+  'Olive oil is referenced in the Quran (Surah At-Tin 95:1). It is a blessed and nutritious fat for cooking and dressing salads.',
+];
+
+/* ─── NAV ─── */
+function showScreen(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ─── TOAST ─── */
+function showToast(msg, duration = 2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ─── REFRESH ─── */
+function refreshApp() {
+  renderWeekCalendar();
+  updateFastingClock();
+  showToast('\u21ba Dashboard refreshed \u2014 BismAllah!');
+}
+
+/* ─── WEEK CALENDAR ─── */
+function renderWeekCalendar() {
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today = new Date();
+  const wrap  = document.getElementById('weekCalendar');
+  wrap.innerHTML = '';
+  for (let i = -3; i <= 3; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const isToday  = (i === 0);
+    const isLogged = (i < 0 && Math.random() > 0.3);
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (isToday ? ' today' : '') + (isLogged ? ' logged' : '');
+    cell.innerHTML = `<div class="day-name">${days[d.getDay()]}</div><div class="day-num">${d.getDate()}</div>${isLogged ? '<div class="day-dot"></div>' : ''}`;
+    wrap.appendChild(cell);
+  }
+}
+
+/* ─── WATER ─── */
+function renderWater() {
+  const wrap = document.getElementById('waterGlasses');
+  wrap.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const g = document.createElement('span');
+    g.className = 'water-glass' + (i < waterCount ? ' filled' : '');
+    g.textContent = '\uD83E\uDD64';
+    const idx = i;
+    g.onclick = () => {
+      waterCount = idx + 1;
+      renderWater();
+      document.getElementById('waterLabel').textContent =
+        waterCount + ' / 8 glasses (' + (waterCount * 250) + ' ml)';
+    };
+    wrap.appendChild(g);
+  }
+}
+
+/* ─── FASTING CLOCK ─── */
+function toggleFast() {
+  fastingOn = !fastingOn;
+  document.getElementById('fastToggleBtn').textContent = fastingOn ? 'ON' : 'OFF';
+  showToast(fastingOn ? '\uD83C\uDF19 Fasting window activated' : 'Fasting paused');
+  updateFastingClock();
+}
+function updateFastingClock() {
+  const now = new Date();
+  const hr  = now.getHours();
+  const min = now.getMinutes();
+  const eatStart = 12, eatEnd = 20;
+  let status = '';
+  if (fastingOn) {
+    if (hr >= eatStart && hr < eatEnd) {
+      const rem = (eatEnd - hr) - (min / 60);
+      status = `Eating window: 12 pm \u2013 8 pm \u00b7 ${Math.floor(rem)}h ${Math.round((rem % 1) * 60)}m remaining`;
+    } else {
+      const tillEat = hr >= eatEnd ? (24 - hr + eatStart) : (eatStart - hr);
+      status = `Fasting \u00b7 Eating window opens in ${Math.floor(tillEat)}h`;
+    }
+  } else {
+    status = 'Fasting paused \u2014 tap ON to resume';
+  }
+  document.getElementById('fastingStatus').textContent = status;
+}
+
+/* ─── TDEE CALCULATOR ─── */
+function calcTDEE() {
+  const age    = parseFloat(document.getElementById('pAge').value)    || 52;
+  const height = parseFloat(document.getElementById('pHeight').value) || 175;
+  const weight = parseFloat(document.getElementById('pWeight').value) || 82.5;
+  const goal   = parseFloat(document.getElementById('pGoal').value)   || 73;
+  const bmr    = Math.round(10 * weight + 6.25 * height - 5 * age + 5);
+  const tdee   = Math.round(bmr * 1.4);
+  const target = Math.round(tdee - 250);
+  const weeks  = Math.round((weight - goal) / 0.3);
+  document.getElementById('tdeeResult').innerHTML =
+    `<strong>TDEE:</strong> ~${tdee.toLocaleString()} cal/day &nbsp;&middot;&nbsp; `+
+    `<strong>Target:</strong> ${target.toLocaleString()} cal/day &nbsp;&middot;&nbsp; `+
+    `<strong>Estimated time to goal:</strong> ${weeks} weeks`;
+}
+
+/* ─── LOG WEIGHT ─── */
+function logWeight() {
+  const w = parseFloat(document.getElementById('weightInput').value);
+  if (!w) { showToast('\u26a0\ufe0f Please enter your weight'); return; }
+  document.getElementById('weightStat').textContent = w.toFixed(1) + ' kg';
+  const lost = (86 - w).toFixed(1);
+  document.getElementById('lostStat').textContent = lost + ' kg';
+  showToast('\u2696\ufe0f Weight ' + w + ' kg logged!');
+}
+
+/* ─── LOG FOOD ─── */
+function logFood() {
+  const name  = document.getElementById('foodName').value.trim();
+  const cal   = parseInt(document.getElementById('foodCal').value)     || 0;
+  const prot  = parseInt(document.getElementById('foodProtein').value) || 0;
+  if (!name) { showToast('\u26a0\ufe0f Please enter a food name'); return; }
+  totalCals += cal;
+  const log   = document.getElementById('foodLog');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  entry.innerHTML = `<div><div class="log-name">${name}</div><div class="log-meta">${time} &middot; ${prot}g protein</div></div><div class="log-cal">${cal} cal</div>`;
+  log.appendChild(entry);
+  document.getElementById('calToday').textContent = totalCals.toLocaleString();
+  const pct = Math.min(100, Math.round((totalCals / 1800) * 100));
+  document.getElementById('calPct').textContent = pct + '%';
+  document.getElementById('calBar').style.width = pct + '%';
+  document.getElementById('foodName').value    = '';
+  document.getElementById('foodCal').value     = '';
+  document.getElementById('foodProtein').value = '';
+  showToast('\u2705 Food logged \u2014 Alhamdulillah!');
+}
+
+/* ─── PLAN SELECT ─── */
+function selectPlan(el) {
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  showToast('Plan updated \u2014 In sha Allah!');
+}
+
+/* ─── AI CHAT ─── */
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg   = input.value.trim();
+  if (!msg) return;
+
+  /* Re-read key in case it was just saved */
+  API_KEY = localStorage.getItem('bmpa_api_key') || '';
+
+  if (!API_KEY || !API_KEY.startsWith('sk-ant-')) {
+    appendMsg('Please enter your Anthropic API key in the box above and tap Activate first. Jazakallahu khayran! \uD83C\uDF3F', 'ai');
+    document.getElementById('apiKeySetup').style.display = 'block';
+    document.getElementById('apiKeyInput').focus();
+    return;
+  }
+
+  input.value = '';
+  appendMsg(msg, 'user');
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>';
+  appendMsg('Thinking<span class="typing-dot">.</span><span class="typing-dot" style="animation-delay:.2s">.</span><span class="typing-dot" style="animation-delay:.4s">.</span>', 'ai', 'typing-msg');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': API_KEY,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are a warm, knowledgeable Halal Wellness Coach for the Balanced Middle Path Academy (BMPA), created by Prof. Zaid Ansari. You blend Islamic dietary principles (Quran, Sunnah, Ahlus Sunnah wal Jama'ah scholarship) with modern evidence-based nutrition science. The user is Prof. Zaid Ansari, based in Kuala Lumpur, Malaysia. Always be warm and encouraging. Include relevant Quranic ayat or hadith when appropriate. Recommend only halal-certified foods. Give practical, actionable advice. Keep responses concise (under 200 words), use short paragraphs. Where fitting, end with a brief dua or Islamic phrase.`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await res.json();
+    document.querySelector('.typing-msg')?.remove();
+    if (data.error) {
+      appendMsg('\u26a0\ufe0f API error: ' + data.error.message + ' \u2014 Please check your key is correct.', 'ai');
+    } else {
+      const reply = data.content?.[0]?.text || 'Jazakallahu khayran. Please try again.';
+      appendMsg(reply, 'ai');
+    }
+  } catch (e) {
+    document.querySelector('.typing-msg')?.remove();
+    appendMsg('BismAllah \u2014 there was a connection issue. Please check your internet and try again. May Allah make it easy! \uD83E\uDD32', 'ai');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Send \u2192';
+}
+
+function appendMsg(text, type, extraClass = '') {
+  const wrap = document.getElementById('chatMsgs');
+  const div  = document.createElement('div');
+  div.className = 'msg msg-' + type + (extraClass ? ' ' + extraClass : '');
+  div.innerHTML = `<div class="msg-label">${type === 'ai' ? 'BMPA AI Coach' : 'You'}</div><div class="msg-text">${text}</div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function askChip(q) {
+  document.getElementById('chatInput').value = q;
+  showScreen('coach', document.querySelectorAll('.nav-tab')[1]);
+  sendChat();
+}
+
+/* ─── PDF EXPORT ─── */
+async function exportPDF() {
+  showToast('\u23f3 Generating PDF report\u2026', 4000);
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const now = new Date().toLocaleDateString('en-MY', { dateStyle: 'full' });
+    doc.setFillColor(39, 80, 10);
+    doc.rect(0, 0, 220, 38, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18); doc.setFont('helvetica', 'bold');
+    doc.text('BMPA Halal Weight Loss Report', 14, 17);
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+    doc.text('Creed-to-Commerce Wellness Platform  \u00b7  Prof. Zaid Ansari', 14, 28);
+    doc.setTextColor(39, 80, 10);
+    doc.setFontSize(12); doc.setFont('helvetica', 'bold');
+    doc.text('Bismillah ir-Rahman ir-Raheem', 14, 50);
+    doc.setFontSize(9); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+    doc.text('In the name of Allah, the Most Gracious, the Most Merciful', 14, 57);
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+    doc.text('Report Date: ' + now, 14, 66);
+    doc.setDrawColor(39, 80, 10);
+    doc.line(14, 69, 196, 69);
+    doc.setFontSize(13); doc.setFont('helvetica', 'bold'); doc.setTextColor(39, 80, 10);
+    doc.text('Health Summary', 14, 79);
+    doc.setTextColor(0, 0, 0);
+    const rows = [
+      ['Starting Weight',    '86.0 kg'],
+      ['Current Weight',     document.getElementById('weightStat').textContent],
+      ['Goal Weight',        '73.0 kg'],
+      ['Total Lost',         document.getElementById('lostStat').textContent],
+      ['BMI',                '27.8 (Overweight)'],
+      ['Daily Calorie Goal', '1,800 cal'],
+      ['Calories Today',     document.getElementById('calToday').textContent + ' cal'],
+      ['Water Intake',       waterCount + ' / 8 glasses'],
+      ['Diet Protocol',      'IF 16:8 + Low Carb Halal'],
+      ['Fasting Status',     fastingOn ? 'Active' : 'Paused'],
+      ['Location',           'Kuala Lumpur, Malaysia'],
+    ];
+    let y = 89;
+    rows.forEach(([k, v]) => {
+      doc.setFontSize(9); doc.setFont('helvetica', 'bold');   doc.text(k, 14, y);
+      doc.setFont('helvetica', 'normal'); doc.text(v, 105, y);
+      y += 8;
+    });
+    doc.line(14, y + 2, 196, y + 2); y += 10;
+    doc.setFontSize(13); doc.setFont('helvetica', 'bold'); doc.setTextColor(39, 80, 10);
+    doc.text("Today's Halal Meal Plan", 14, y); y += 10; doc.setTextColor(0, 0, 0);
+    const meals = [
+      ['Breakfast', 'Egg & Spinach Omelette',       '285 cal'],
+      ['Breakfast', 'Avocado on Whole Grain Toast',  '195 cal'],
+      ['Lunch',     'Grilled Halal Chicken Salad',   '340 cal'],
+      ['Lunch',     'Lentil Shorbat Soup',           '220 cal'],
+      ['Dinner',    'Lamb & Vegetable Tagine',        '420 cal'],
+      ['Dinner',    'Greek Yogurt with Berries',      '145 cal'],
+    ];
+    meals.forEach(([time, name, cal]) => {
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');   doc.text(time,  14, y);
+      doc.setFont('helvetica', 'normal'); doc.text(name,  44, y);
+      doc.text(cal, 166, y);
+      y += 8;
+    });
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(39, 80, 10);
+    doc.text('Total: 1,605 cal (195 under goal)', 14, y + 4);
+    y += 14;
+    doc.setDrawColor(39, 80, 10); doc.line(14, y, 196, y); y += 8;
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(39, 80, 10);
+    doc.text('Sunnah Reminder', 14, y); y += 7;
+    doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(80, 80, 80);
+    doc.text('"A human being fills no worse vessel than his stomach..." \u2014 Ibn Majah', 14, y, { maxWidth: 180 });
+    doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
+    doc.text('\u00a9 Balanced Middle Path Academy, LLC  \u00b7  thebalancedmiddlepathacademy.com', 14, 285);
+    doc.text('Generated by BMPA Halal Weight Loss Academy  \u00b7  Creed-to-Commerce', 14, 290);
+    const filename = 'BMPA_Halal_WeightLoss_' + new Date().toISOString().slice(0, 10) + '.pdf';
+    doc.save(filename);
+    showToast('\u2705 PDF saved \u2014 Alhamdulillah!');
+  } catch (e) {
+    showToast('\u274c PDF error: ' + e.message);
+  }
+}
+
+/* ─── INIT ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  checkApiKeyOnLoad();
+  renderWeekCalendar();
+  renderWater();
+  updateFastingClock();
+  calcTDEE();
+
+  const di = document.getElementById('dateInput');
+  if (di) di.value = new Date().toISOString().split('T')[0];
+
+  const tipEl = document.getElementById('sunnahTip');
+  setInterval(() => {
+    tipIdx = (tipIdx + 1) % SUNNAH_TIPS.length;
+    tipEl.style.opacity = 0;
+    setTimeout(() => { tipEl.textContent = SUNNAH_TIPS[tipIdx]; tipEl.style.opacity = 1; }, 400);
+  }, 14000);
+
+  setInterval(updateFastingClock, 60000);
+});
+</script>
+</body>
+</html>
